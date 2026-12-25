@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KonsolMasa | Oyun salonu ve konsol kafe için masa, süre, kasa takibi</title>
+<meta name="description" content="Oyun salonu ve konsol kafe işletenler için ücretsiz uygulama: masa süresi, sipariş, hesap, müşteri borcu, kasa sayımı ve ciro raporu. İnternetsiz, hesapsız, reklamsız.">
+<meta name="theme-color" content="#1b3ca8">
+<link rel="canonical" href="https://konsolmasa.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KonsolMasa: Oyun salonu takip uygulaması">
+<meta property="og:description" content="Masa süresi, sipariş, hesap, borç ve kasa tek ekranda. İnternetsiz, reklamsız, ücretsiz.">
+<meta property="og:image" content="https://konsolmasa.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://konsolmasa.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6851326102">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KonsolMasa: Salon Takip","alternateName":"KonsolMasa","description":"Oyun salonu ve konsol kafe işletenler için masa, süre, sipariş, borç ve kasa takip uygulaması.","applicationCategory":"BusinessApplication","operatingSystem":"iOS 16.0","inLanguage":"tr","image":"https://konsolmasa.vercel.app/assets/img/og.jpg","url":"https://konsolmasa.vercel.app/","sameAs":["https://apps.apple.com/app/id6851326102"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"publisher":{"@type":"Organization","name":"CyberWeb Studio"}}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></symbol>
+  </defs>
+</svg>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/img/icon.webp" alt="" width="38" height="38">KonsolMasa</a>
+  <nav aria-label="Bölümler"><a href="#aksam">Neler yapar</a><a href="#veri">Verilerin</a><a href="#indir">İndir</a></nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="wrap head">
+      <h1 id="t-hero">Süreyi sen sayma, masa saysın.</h1>
+      <div>
+        <p class="lead">KonsolMasa, oyun salonu ve konsol kafe işletenler için ücretsiz takip uygulaması. Süre, sipariş, hesap, borç ve kasa tek yerde durur.</p>
+        <div class="stores"><a class="store" href="https://apps.apple.com/app/id6851326102" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span><small>App Store'dan</small><b>İndir</b></span></a><p class="soon">Android sürümü kapalı testte, yakında Google Play'de.</p></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="try">Örnek salon: bir masaya dokun, sipariş yaz, hesabı kapat. Burada bir saniye bir dakika sayılır.</p>
+      <div class="salon" id="salon">
+        <div class="board">
+          <dl class="totals"><div><dt>Dolu masa</dt><dd id="t-full"></dd></div><div><dt>Nakit</dt><dd id="t-cash"></dd></div><div><dt>Kart</dt><dd id="t-card"></dd></div><div><dt>Borç</dt><dd id="t-debt"></dd></div></dl>
+          <div class="tables" id="tables"></div>
+        </div>
+        <div class="detail" id="detail"></div>
+      </div>
+      <div class="slot"><div class="paper" id="paper" role="status"><p>Kapattığın hesabın dökümü burada çıkar.</p></div></div>
+    </div>
+  </section>
+
+  <section class="eve" id="aksam" aria-labelledby="t-eve">
+    <div class="wrap">
+      <h2 id="t-eve">Salonda bir gün</h2>
+      <ol>
+        <li><h3>Kasayı aç</h3><p>Açılış nakdini yaz, gün başlasın. Bugünün rezervasyonları ana sayfada. Aynı masaya çakışan ikinci bir rezervasyon alamazsın, uygulama engeller.</p></li>
+        <li class="pic"><div><h3>Masalar dolmaya başlasın</h3><p>Saatlik ücret ya da 1, 2, 3 saatlik paketle aç. Mola ver, masayı taşı, planı değiştir. Uygulama kapansa bile süre işlemeye devam eder.</p><p>Çayı, tostu masaya yaz. Hesaba eklenir, stoktan düşer; ürün azalınca uyarı çıkar.</p></div><figure><img src="assets/img/oturum.webp" alt="Masa 4'ün süresi, siparişleri ve canlı hesabı" loading="lazy" width="640" height="1388"></figure></li>
+        <li class="pic"><div><h3>Hesabı kapat</h3><p>Nakit, kart ya da ikisi birden. Müşteri eksik öderse kalanı borcuna yaz, sonra geldiğinde tahsil et.</p></div><figure><img src="assets/img/hesap.webp" alt="Hesap kapatma ekranı: nakit, kart ve kalan tutar" loading="lazy" width="640" height="1388"></figure></li>
+        <li class="pic"><div><h3>Kasayı say</h3><p>Uygulama kasada ne olması gerektiğini söyler. Sen saydığını yazarsın, fark varsa görürsün.</p></div><figure><img src="assets/img/kasa.webp" alt="Açık kasa: açılış nakdi, beklenen nakit ve tahsilatlar" loading="lazy" width="640" height="1388"></figure></li>
+        <li class="pic"><div><h3>Ay sonunda bak</h3><p>Günlük, aylık ve yıllık ciro, oyun süresi ve tahmini kâr. Raporu kendi logonla PDF olarak kaydet ya da paylaş.</p></div><figure><img src="assets/img/rapor.webp" alt="Son 7 günün raporu: ciro, tahsilat, oyun süresi ve tahmini kâr" loading="lazy" width="640" height="1388"></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tab" aria-labelledby="t-tab">
+    <div class="wrap">
+      <div><h2 id="t-tab">Tezgâhta iPad varsa bütün salon tek bakışta</h2><p class="lead">Yeşil dolu, mor rezerve, turuncu molada. Masalara kendi adını ve logosunu verebilirsin.</p></div>
+      <img src="assets/img/tablet.webp" alt="iPad'de KonsolMasa ana sayfası: 12 masanın durumu" loading="lazy" width="1200" height="1600">
+    </div>
+  </section>
+
+  <section class="data" id="veri" aria-labelledby="t-data">
+    <div class="wrap">
+      <h2 id="t-data">Kayıtlar senin cihazında</h2>
+      <div class="cols">
+        <div><h3>Rahat ol</h3><ul><li>Üyelik açman gerekmez.</li><li>İnternet olmadan çalışır.</li><li>Reklam yok, uygulama ücretsiz.</li><li>Ciron ve müşterilerin bize gelmez, sunucumuz yok.</li></ul></div>
+        <div><h3>Baştan bil</h3><ul><li>Tek cihazda çalışır. İki telefon aynı salonu canlı görmez.</li><li>Yedeği sen alırsın. Cihaz bozulursa kayıtlar yedekten döner, düzenli al.</li><li>Kart çekmez, mali fiş kesmez. Aldığın ödemeyi kaydeder.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="indir" aria-labelledby="t-end">
+    <div class="wrap">
+      <img src="assets/img/icon.webp" alt="" width="128" height="128">
+      <div><h2 id="t-end">Bu akşam bir masayla dene</h2><p class="lead">İlk açılışta uygulama seni adım adım gezdirir. iOS 16 ve üstü iPhone ile iPad'de çalışır.</p><div class="stores"><a class="store" href="https://apps.apple.com/app/id6851326102" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span><small>App Store'dan</small><b>İndir</b></span></a><p class="soon">Android sürümü kapalı testte, yakında Google Play'de.</p></div></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 CyberWeb Studio</span><nav aria-label="Alt menü"><a href="destek/">Destek</a><a href="gizlilik/">Gizlilik</a><a href="https://apps.apple.com/app/id6851326102" rel="noopener">App Store</a></nav></div></footer>
+<script src="js/salon.js"></script>
+</body>
+</html>
